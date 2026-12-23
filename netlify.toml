@@ -6,6 +6,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # Force npm ci to install devDependencies (tsc, etc.) even when NODE_ENV=production
+  NPM_FLAGS    = "--include=dev"
 
 # ── Functions ──────────────────────────────────────────────────────────────
 [functions]
