@@ -23,10 +23,16 @@ import { mileageRouter } from './modules/mileage/mileage.routes.js';
 import { betaRouter } from './modules/beta/beta.routes.js';
 import pkg from '../package.json' with { type: 'json' };
 
-const dirname = path.dirname(fileURLToPath(import.meta.url));
-// One deployment serves both /api/* and the built SPA (D13 in 01_scope_and_decisions.md). In local
-// dev, apps/web runs on its own Vite server instead, so this is skipped when dist doesn't exist.
-const webDist = path.join(dirname, '../../web/dist');
+// When bundled to CJS by esbuild (Netlify Functions), import.meta.url is undefined.
+// Guard with try/catch — webDist will be '' so fs.existsSync returns false and the
+// static-file block is skipped (Netlify CDN serves the frontend directly).
+const webDist = (() => {
+  try {
+    return path.join(path.dirname(fileURLToPath(import.meta.url)), '../../web/dist');
+  } catch {
+    return '';
+  }
+})();
 
 export function createApp() {
   const app = express();
