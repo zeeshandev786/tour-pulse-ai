@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: tourpulse
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free # testing only: free tier sleeps when idle (cold start ~1 min), use starter for production (see HANDOVER.md)
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        sync: false # https://<service>.onrender.com or custom domain
+      - key: MONGODB_URI
+        sync: false # MongoDB Atlas connection string (Render has no managed MongoDB)
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: CODES_ENCRYPTION_KEY
+        sync: false # openssl rand -base64 32; losing it loses all stored codes, so keep a copy
+      - key: GOOGLE_MAPS_SERVER_KEY
+        sync: false
+      - key: GOOGLE_MAPS_BROWSER_KEY
+        sync: false
+      - key: GOOGLE_MAPS_MAP_ID
+        sync: false
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: EMAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false

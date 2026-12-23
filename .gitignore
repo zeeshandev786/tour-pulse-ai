@@ -1,0 +1,17 @@
+.specs/
+
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log
+
+apps/web/dev-dist/
+
+CLAUDE.local.md

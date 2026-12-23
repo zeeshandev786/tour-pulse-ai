@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #0e2a47;
+  --color-route: #1d5fa8;
+  --color-emerald: #0e9f6e;
+  --color-amber: #b7791f;
+  --color-danger: #c2410c;
+  --color-surface: #f5f7fa;
+  --color-text: #1b2430;
+  --color-text-secondary: #5b6776;
+
+  --font-sans: 'Public Sans', system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --radius-field: 8px;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+}
+
+/* Times and distances shouldn't reflow as digits change. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-route);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
