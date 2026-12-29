@@ -84,8 +84,8 @@ function HeroSection({ onJoinClick }: { onJoinClick: () => void }) {
         </h1>
 
         <p className="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
-          TourPulse AI optimizes your showing routes, confirms appointments automatically,
-          and surfaces property access codes when you arrive — all from your phone.
+          TourPulse AI optimizes your showing routes, surfaces property access codes when
+          you arrive, and helps you manage every showing — all from your phone.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -152,14 +152,14 @@ function PainPointsSection() {
       bg: 'bg-red-50',
       title: 'Wasted Journeys',
       description:
-        'Clients cancel at the last minute, but you\'re already on the road. TourPulse sends automated confirmations 2 hours before each showing — with a simple reply to confirm or reschedule.',
+        'Clients cancel at the last minute, but you\'re already on the road. Automated confirmation texts 2 hours before each showing are coming soon — TourPulse will let clients confirm or reschedule with a simple reply.',
     },
     {
       icon: <Calendar className="w-6 h-6 text-route" />,
       bg: 'bg-blue-50',
       title: 'Scheduling Conflicts',
       description:
-        'Double bookings and impossible travel windows cost you deals and credibility. AI-powered scheduling checks travel time, existing commitments and buffers before confirming any slot.',
+        'Double bookings and impossible travel windows cost you deals and credibility. TourPulse lets you view and manage your day\'s schedule in one place — AI-powered conflict checking is planned for a future release.',
     },
     {
       icon: <Zap className="w-6 h-6 text-amber" />,
