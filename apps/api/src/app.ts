@@ -21,6 +21,7 @@ import { agendaRouter } from './modules/agenda/agenda.routes.js';
 import { statsRouter } from './modules/stats/stats.routes.js';
 import { mileageRouter } from './modules/mileage/mileage.routes.js';
 import { betaRouter } from './modules/beta/beta.routes.js';
+import { aiRouter } from './modules/ai/ai.routes.js';
 import pkg from '../package.json' with { type: 'json' };
 
 // When bundled to CJS by esbuild (Netlify Functions), import.meta.url is undefined.
@@ -68,6 +69,7 @@ export function createApp() {
   app.use('/api/stats', requireAuth, statsRouter);
   app.use('/api/mileage', requireAuth, mileageRouter);
   app.use('/api/beta', betaRouter);
+  app.use('/api/ai', aiRouter);
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', db: isDbUp() ? 'up' : 'down', version: pkg.version });

@@ -43,6 +43,12 @@ const schema = z
     MAX_STOPS_PER_TOUR: z.coerce.number().int().min(1).max(12).default(10),
     OPTIMIZE_DAILY_LIMIT: z.coerce.number().int().positive().default(50),
 
+    // AI provider (Anthropic Claude)
+    ANTHROPIC_API_KEY: z.string().optional(),
+    AI_MODEL: z.string().default('claude-3-5-haiku-20241022'),
+    AI_MAX_TOKENS_DEFAULT: z.coerce.number().int().positive().default(1024),
+    AI_DAILY_LIMIT_PER_AGENT: z.coerce.number().int().positive().default(100),
+
     EMAIL_PROVIDER: z.enum(['console', 'resend', 'smtp']).default('console'),
     EMAIL_FROM: z.string().min(1),
     RESEND_API_KEY: z.string().optional(),

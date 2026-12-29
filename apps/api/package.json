@@ -12,6 +12,7 @@
     "seed:staging": "tsx src/scripts/seed-staging.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@tourpulse/shared": "*",
     "argon2": "^0.41.1",
     "compression": "^1.7.5",
@@ -27,7 +28,8 @@
     "nodemailer": "^6.9.16",
     "resend": "^4.1.1",
     "serverless-http": "^4.0.0",
-    "zod": "^3.24.1"
+    "zod": "^3.24.1",
+    "zod-to-json-schema": "^3.25.2"
   },
   "devDependencies": {
     "@types/compression": "^1.7.5",
