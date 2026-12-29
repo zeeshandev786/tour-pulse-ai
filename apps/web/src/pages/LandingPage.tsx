@@ -166,7 +166,7 @@ function PainPointsSection() {
       bg: 'bg-yellow-50',
       title: 'Slow Lead Response',
       description:
-        'The first agent to respond wins the client. TourPulse\'s public booking link lets leads self-schedule from your real available times — no back-and-forth, no delays.',
+        'The first agent to respond wins the client. A public booking link so leads can self-schedule from your real available times is coming soon — no more back-and-forth delays.',
     },
   ];
 

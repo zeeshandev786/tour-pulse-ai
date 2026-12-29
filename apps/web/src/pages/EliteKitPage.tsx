@@ -365,14 +365,14 @@ function HowItWorks() {
       icon: <Gift className="w-5 h-5 text-amber" />,
       title: 'Register below',
       description:
-        'Fill out the short form with your name, email, and plan preference. We verify your Elite Kit membership automatically.',
+        'Fill out the short form with your name, email, and plan preference. We manually review each request within 24 hours.',
     },
     {
       num: '02',
       icon: <Zap className="w-5 h-5 text-route" />,
       title: 'Get your access link',
       description:
-        'Within 24 hours you\'ll receive a beta invite with your discount code pre-applied. No manual entry required.',
+        'Once approved, you\'ll receive a beta invite with your discount pre-applied — no extra steps needed.',
     },
     {
       num: '03',
