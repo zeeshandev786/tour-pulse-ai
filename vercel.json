@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://REPLACE_WITH_YOUR_NETLIFY_URL/api/:path*"
+"destination": "https://amazing-name-abc123.netlify.app/api/:path*"
     },
     {
       "source": "/(.*)",
