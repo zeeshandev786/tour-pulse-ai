@@ -62,7 +62,7 @@ function EliteHero({ onClaimClick }: { onClaimClick: () => void }) {
       <div className="max-w-4xl mx-auto text-center relative">
         <div className="inline-flex items-center gap-2 bg-amber/20 text-amber px-5 py-2 rounded-full text-sm font-bold mb-8 uppercase tracking-wide">
           <Crown className="w-4 h-4" />
-          Elite Luxury Kit — Exclusive Offer
+          Elite Luxury Listing Presentation Kit — Exclusive Offer
         </div>
 
         <h1 className="text-4xl md:text-6xl font-black text-white leading-tight mb-6">
@@ -71,9 +71,7 @@ function EliteHero({ onClaimClick }: { onClaimClick: () => void }) {
         </h1>
 
         <p className="text-white/60 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
-          As an Elite Luxury Kit member, you unlock exclusive founding-member pricing on
-          Professional or Premium — half price for your first three months, then standard
-          rates from month four onwards.
+          Buyers of the <strong className="text-white">Elite Luxury Listing Presentation Kit</strong> ($97 one-time) unlock 50% off their first three paid months on Professional or Premium — after the 14-day free trial.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
@@ -82,7 +80,7 @@ function EliteHero({ onClaimClick }: { onClaimClick: () => void }) {
             className="bg-amber text-navy px-8 py-4 rounded-xl font-bold text-lg hover:bg-yellow-400 transition-colors flex items-center gap-2 shadow-lg shadow-amber/30"
           >
             <Gift className="w-5 h-5" />
-            Claim Your Discount
+            Request Elite Kit Beta Access
           </button>
           <Link
             to="/"
@@ -131,7 +129,7 @@ function EliteHero({ onClaimClick }: { onClaimClick: () => void }) {
         </div>
 
         <p className="text-white/30 text-sm mt-6">
-          Months 1–3 billed at 50% off · Month 4+ billed at standard rate · Cancel any time
+          14-day free trial · 50% off months 1–3 after trial · Standard rate from month 4 · Cancel any time
         </p>
       </div>
     </section>
@@ -146,21 +144,28 @@ function WhatIsEliteKit() {
           <div>
             <div className="inline-flex items-center gap-2 bg-amber/10 text-amber px-3 py-1 rounded-full text-sm font-semibold mb-5">
               <Crown className="w-4 h-4" />
-              About the Elite Luxury Kit
+              About the Kit
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-navy mb-5 leading-snug">
-              A curated toolkit for agents who serve premium buyers
+              The Elite Luxury Listing Presentation Kit
             </h2>
-            <p className="text-slate-500 text-lg leading-relaxed mb-6">
-              The Elite Luxury Kit is a premium resource bundle designed for real estate agents
-              who specialize in luxury and high-value properties. As a member, you get access to
-              exclusive scripts, market reports, presentation templates, and partner offers — including
-              this TourPulse AI discount.
+            <p className="text-slate-500 text-lg leading-relaxed mb-4">
+              A <strong className="text-navy">$97 one-time purchase</strong> for agents presenting premium and luxury listings to buyers. The Kit includes everything you need to win the room:
             </p>
+            <ul className="space-y-2 mb-6">
+              {[
+                'Editable 22-slide Canva listing presentation',
+                'Objection-Handling Power Notes',
+                'Seamless Marketing Engine Framework',
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-slate-600">
+                  <CheckCircle className="w-4 h-4 text-amber mt-0.5 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
             <p className="text-slate-500 leading-relaxed">
-              TourPulse AI is the natural operational layer for luxury agents: route-optimized showings,
-              encrypted property access codes, automated buyer confirmations, and an AI briefing that
-              surfaces the right clients at the right moment.
+              TourPulse AI pairs naturally with the Kit: route-optimised showings, encrypted property access codes, and automation tools that let you focus on buyers — not logistics.
             </p>
           </div>
 
@@ -302,10 +307,10 @@ function PricingComparison({ onClaimClick }: { onClaimClick: () => void }) {
                   <span className={`text-sm line-through ${plan.highlighted ? 'text-white/30' : 'text-slate-300'}`}>
                     ${plan.regular}/month
                   </span>
-                  <span className="text-emerald text-xs font-semibold">months 1–3</span>
+                  <span className="text-emerald text-xs font-semibold">months 1–3 after trial</span>
                 </div>
                 <p className={`text-xs mt-1 ${plan.highlighted ? 'text-white/40' : 'text-slate-400'}`}>
-                  Then ${plan.regular}/month from month 4
+                  14-day free trial, then ${plan.elite}/month × 3, then ${plan.regular}/month
                 </p>
               </div>
 
@@ -332,7 +337,7 @@ function PricingComparison({ onClaimClick }: { onClaimClick: () => void }) {
                     : 'border-2 border-route text-route hover:bg-route hover:text-white'
                 }`}
               >
-                Claim Elite Discount
+                Request Elite Kit Beta Access
               </button>
             </div>
           ))}
@@ -455,13 +460,13 @@ function EliteRegistrationSection({ sectionRef }: { sectionRef: React.RefObject<
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 bg-amber/20 text-amber px-5 py-2 rounded-full text-sm font-bold mb-5 uppercase tracking-wide">
             <Crown className="w-4 h-4" />
-            Elite Kit Member Registration
+            Elite Luxury Listing Presentation Kit
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Claim Your 50% Discount
+            Request Elite Kit Beta Access
           </h2>
           <p className="text-white/60 text-lg">
-            Register now to lock in your Elite Kit founding-member rate. Spots are limited.
+            Submit your request and we'll review it within 24 hours. Your 50% discount off the first three paid months will be applied when billing launches.
           </p>
         </div>
 
@@ -471,11 +476,10 @@ function EliteRegistrationSection({ sectionRef }: { sectionRef: React.RefObject<
               <Crown className="w-8 h-8 text-amber" />
             </div>
             <h3 className="text-white text-xl font-bold mb-2">
-              Welcome to the Elite Club!
+              Discount request received.
             </h3>
             <p className="text-white/60 mb-4">
-              Your Elite Kit discount registration has been received.
-              We'll verify your membership and send your personalised beta invite within 24 hours.
+              We'll review your request and send your beta access invite within 24 hours. Discount codes will be applied when billing launches.
             </p>
             <p className="text-amber text-sm font-medium">
               Check your email — including spam/promotions.
@@ -543,9 +547,9 @@ function EliteRegistrationSection({ sectionRef }: { sectionRef: React.RefObject<
                 }
                 className="w-full bg-white/10 border border-white/10 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-amber appearance-none"
               >
-                <option value="professional" className="text-navy">Professional — $24.50/month (was $49)</option>
-                <option value="premium" className="text-navy">Premium — $34.50/month (was $69)</option>
-                <option value="unsure" className="text-navy">Not sure yet — help me choose</option>
+                <option value="professional" className="text-navy">Professional — $24.50/mo (reg $49)</option>
+                <option value="premium" className="text-navy">Premium — $34.50/mo (reg $69)</option>
+                <option value="unsure" className="text-navy">Not sure yet</option>
               </select>
               <p className="text-white/30 text-xs mt-1.5">
                 Discount applies to Professional and Premium only · Basic plan not eligible
@@ -570,10 +574,7 @@ function EliteRegistrationSection({ sectionRef }: { sectionRef: React.RefObject<
             {/* Terms note */}
             <div className="bg-amber/10 border border-amber/20 rounded-xl px-4 py-3">
               <p className="text-amber/80 text-xs leading-relaxed">
-                <strong className="text-amber">Offer terms:</strong> 50% discount applies to your first 3 paid months on
-                Professional ($24.50/mo) or Premium ($34.50/mo). After month 3, standard pricing applies
-                ($49 or $69/mo). 14-day free trial included. Cancel any time before trial ends and you will
-                not be charged.
+                <strong className="text-amber">Offer terms:</strong> Kit buyers (Elite Luxury Listing Presentation Kit, $97 one-time) receive 50% off the first three paid months after the 14-day free trial — Professional at $24.50/month (then $49/month) or Premium at $34.50/month (then $69/month). Basic ($39/month) is excluded. No card required during the trial. This is a beta access request; discount codes will be applied when billing launches at Milestone 7.
               </p>
             </div>
 
@@ -591,7 +592,7 @@ function EliteRegistrationSection({ sectionRef }: { sectionRef: React.RefObject<
               {state === 'loading' ? 'Submitting…' : (
                 <>
                   <Crown className="w-5 h-5" />
-                  Claim My 50% Discount
+                  Request Elite Kit Beta Access
                 </>
               )}
             </button>

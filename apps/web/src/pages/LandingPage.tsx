@@ -75,7 +75,7 @@ function HeroSection({ onJoinClick }: { onJoinClick: () => void }) {
       <div className="max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 bg-route/10 text-route px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
           <Star className="w-3.5 h-3.5" />
-          Now in Beta · Join 50+ Real Estate Agents
+          Now in Beta · Limited Access Available
         </div>
 
         <h1 className="text-4xl md:text-6xl font-bold text-navy leading-tight mb-6">
@@ -202,43 +202,47 @@ function FeaturesSection() {
     {
       icon: <Route className="w-7 h-7 text-route" />,
       tag: 'Smart Routing',
+      status: 'available' as const,
       title: 'The optimal route, automatically',
       description:
-        'TourPulse calculates the most efficient showing sequence using live traffic data, your existing calendar commitments, and configurable travel buffers between every property. Reorder a stop and the whole route recalculates in seconds.',
-      bullets: ['Traffic-aware drive-time estimates', 'Up to 10 stops per tour', 'One-tap navigation to each property'],
+        'TourPulse calculates the most efficient showing sequence and configurable travel buffers between every property. Reorder a stop and the whole route recalculates in seconds. Live traffic estimates require a Google Maps API key.',
+      bullets: ['Route optimisation available now', 'Up to 10 stops per tour', 'Live traffic data (requires Maps API)'],
       visual: 'route',
     },
     {
       icon: <MessageSquare className="w-7 h-7 text-route" />,
       tag: 'SMS Automation',
-      title: 'Never drive to an empty showing again',
+      status: 'planned' as const,
+      title: 'Get confirmation before you drive',
       description:
-        '2 hours before each showing, buyers receive a confirmation SMS. Reply C to confirm, R to reschedule. No response after 45 minutes? You\'re alerted immediately so you can decide whether to go.',
-      bullets: ['Automated 2-hour reminder', 'Instant reschedule link on reply R', '45-minute no-response alert'],
+        '2 hours before each showing, buyers will receive a confirmation SMS. Reply C to confirm, R to reschedule. No response? You\'ll be alerted so you can decide whether to go. SMS confirmations are coming in a future beta release.',
+      bullets: ['2-hour automated reminder (planned)', 'Reschedule link on reply R (planned)', 'No-response alert (planned)'],
       visual: 'sms',
     },
     {
       icon: <Lock className="w-7 h-7 text-route" />,
       tag: 'Property Access',
-      title: 'Access codes surface when you arrive',
+      status: 'available' as const,
+      title: 'Access codes secured and ready',
       description:
-        'Lockbox codes, gate codes, and showing instructions appear on your screen when you reach the property — encrypted, protected, and never shared publicly. Manual reveal always available as a fallback.',
-      bullets: ['Encrypted at rest with AES-256', 'Location-triggered reveal', 'Never exposed outside your account'],
+        'Store lockbox codes, gate codes, and showing instructions for every property — encrypted at rest, visible only to you. Reveal codes manually on demand. Location-triggered reveal is planned for a future release.',
+      bullets: ['Encrypted at rest with AES-256', 'Manual reveal available now', 'Location-triggered reveal (planned)'],
       visual: 'access',
     },
     {
       icon: <Sparkles className="w-7 h-7 text-route" />,
       tag: 'AI Assistant',
+      status: 'planned' as const,
       title: 'Know your day before it starts',
       description:
-        'Every morning, TourPulse AI summarizes your schedule, flags unconfirmed showings, identifies potential conflicts, and highlights buyers who need follow-up — grounded entirely in your real data.',
-      bullets: ['Daily briefing with linked actions', 'Buyer-property matching', 'Personalized follow-up drafts'],
+        'TourPulse AI will summarize your schedule each morning, flag unconfirmed showings, identify conflicts, and surface buyers who need follow-up — grounded entirely in your real data. AI features are coming in a future beta release.',
+      bullets: ['Daily briefing with linked actions (planned)', 'Buyer-property matching (planned)', 'Personalized follow-up drafts (planned)'],
       visual: 'ai',
     },
   ];
 
   return (
-    <section id="features" className="py-20 px-4 bg-slate-50">
+    <section id="features" className="py-20 px-4 bg-slate-50 scroll-mt-20">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-navy mb-4">
@@ -257,16 +261,23 @@ function FeaturesSection() {
             >
               {/* Text */}
               <div className="flex-1">
-                <div className="inline-flex items-center gap-2 bg-route/10 text-route px-3 py-1 rounded-full text-sm font-semibold mb-4">
-                  {f.icon}
-                  {f.tag}
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  <div className="inline-flex items-center gap-2 bg-route/10 text-route px-3 py-1 rounded-full text-sm font-semibold">
+                    {f.icon}
+                    {f.tag}
+                  </div>
+                  {f.status === 'available' ? (
+                    <span className="text-xs bg-emerald/15 text-emerald px-2.5 py-1 rounded-full font-semibold">Available</span>
+                  ) : (
+                    <span className="text-xs bg-amber/15 text-amber px-2.5 py-1 rounded-full font-semibold">Coming Soon</span>
+                  )}
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-navy mb-4">{f.title}</h3>
                 <p className="text-slate-500 leading-relaxed mb-6">{f.description}</p>
                 <ul className="space-y-2">
                   {f.bullets.map((b) => (
                     <li key={b} className="flex items-center gap-3 text-slate-700">
-                      <CheckCircle className="w-5 h-5 text-emerald flex-shrink-0" />
+                      <CheckCircle className="w-5 h-5 text-emerald shrink-0" />
                       {b}
                     </li>
                   ))}
@@ -298,7 +309,7 @@ function FeatureVisual({ type }: { type: string }) {
             { label: '3', address: '3200 Manor Rd', time: '11:45 AM', drive: '8 min', color: 'bg-white' },
           ].map((s, i) => (
             <div key={i} className="flex items-center gap-3">
-              <div className={`w-8 h-8 rounded-full ${s.color} ${s.label === 'Start' ? 'text-white' : 'text-navy'} flex items-center justify-center text-xs font-bold flex-shrink-0`}>
+              <div className={`w-8 h-8 rounded-full ${s.color} ${s.label === 'Start' ? 'text-white' : 'text-navy'} flex items-center justify-center text-xs font-bold shrink-0`}>
                 {s.label === 'Start' ? <MapPin className="w-4 h-4" /> : s.label}
               </div>
               <div className="flex-1">
@@ -310,8 +321,9 @@ function FeatureVisual({ type }: { type: string }) {
         </div>
         <div className="mt-4 pt-4 border-t border-white/10 flex justify-between text-xs text-white/40">
           <span>Total drive: 38 min</span>
-          <span className="text-emerald font-medium">Optimized ✓</span>
+          <span className="text-emerald font-medium">Optimised ✓</span>
         </div>
+        <p className="text-white/20 text-xs mt-3 text-center italic">Example — addresses are fictional</p>
       </div>
     );
   }
@@ -322,9 +334,9 @@ function FeatureVisual({ type }: { type: string }) {
         <p className="text-white/40 text-xs font-medium mb-4 uppercase tracking-widest">SMS Confirmation Flow</p>
         <div className="space-y-3">
           {[
-            { from: 'TourPulse', msg: 'Hi Sarah! Reminder: showing at 142 Oak Lane tomorrow at 9:30 AM. Reply C to confirm or R to reschedule.', time: '7:30 AM', out: false },
+            { from: 'TourPulse', msg: 'Hi Sarah! Reminder: showing at 142 Oak Lane today at 9:30 AM. Reply C to confirm or R to reschedule.', time: '7:30 AM', out: false },
             { from: 'Sarah M.', msg: 'C', time: '7:42 AM', out: true },
-            { from: 'TourPulse', msg: 'Great, your showing is confirmed! See you tomorrow at 9:30 AM.', time: '7:42 AM', out: false },
+            { from: 'TourPulse', msg: 'Great, your showing is confirmed! See you today at 9:30 AM.', time: '7:42 AM', out: false },
           ].map((m, i) => (
             <div key={i} className={`flex ${m.out ? 'justify-end' : 'justify-start'}`}>
               <div className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${
@@ -369,7 +381,7 @@ function FeatureVisual({ type }: { type: string }) {
         </div>
         <div className="mt-4 flex items-center gap-2 text-white/40 text-xs">
           <Lock className="w-3.5 h-3.5" />
-          AES-256 encrypted · Only visible to you
+          AES-256 encrypted · Only visible to you · Example only — all codes are fictional
         </div>
       </div>
     );
@@ -381,7 +393,7 @@ function FeatureVisual({ type }: { type: string }) {
       <p className="text-white/40 text-xs font-medium mb-4 uppercase tracking-widest">AI Daily Briefing · Dec 23</p>
       <div className="bg-route/20 border border-route/30 rounded-xl p-4 mb-4">
         <div className="flex items-start gap-2">
-          <Sparkles className="w-4 h-4 text-route mt-0.5 flex-shrink-0" />
+          <Sparkles className="w-4 h-4 text-route mt-0.5 shrink-0" />
           <p className="text-white/90 text-sm leading-relaxed">
             You have <strong className="text-white">3 showings</strong> today. 2 are confirmed.
             <strong className="text-amber"> 1 showing at 11:45 AM has not responded</strong> — consider calling ahead.
@@ -409,18 +421,21 @@ function HowItWorksSection() {
   const steps = [
     {
       num: '01',
-      title: 'Connect Your Calendar',
-      description: 'Link Google Calendar or Microsoft Outlook in one click. TourPulse reads your existing commitments and blocks time automatically.',
+      title: 'Add Your Properties',
+      description: 'Enter property addresses and store lockbox codes, gate codes, and showing instructions securely — encrypted and accessible only to you.',
+      badge: 'Available now',
     },
     {
       num: '02',
-      title: 'Share Your Booking Link',
-      description: 'Send your personal booking link to any lead. Buyers pick from your real available times — no back-and-forth required.',
+      title: 'Build Your Tour',
+      description: 'Add up to 10 stops, set your start time and travel buffers, then let TourPulse calculate the most efficient showing sequence.',
+      badge: 'Available now',
     },
     {
       num: '03',
-      title: 'TourPulse Does the Rest',
-      description: 'Routing, confirmations, access codes, and AI briefings — all handled automatically while you focus on closing deals.',
+      title: 'More Automation Coming',
+      description: 'Calendar sync, public booking links, automated SMS confirmations and AI daily briefings are planned for upcoming beta releases.',
+      badge: 'Coming soon',
     },
   ];
 
@@ -428,16 +443,23 @@ function HowItWorksSection() {
     <section className="py-20 px-4 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-4xl font-bold text-navy mb-4">Up and Running in Minutes</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy mb-4">What's Available Now</h2>
           <p className="text-slate-500 text-lg max-w-xl mx-auto">
-            Onboarding takes under 3 minutes. No complex setup. No IT help required.
+            Start using the core features today. Additional automation arrives in upcoming beta releases.
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-8">
           {steps.map((s) => (
             <div key={s.num} className="relative">
               <div className="text-6xl font-black text-slate-100 mb-4 select-none">{s.num}</div>
-              <h3 className="text-xl font-bold text-navy mb-3">{s.title}</h3>
+              <div className="flex items-center gap-2 mb-3">
+                <h3 className="text-xl font-bold text-navy">{s.title}</h3>
+                <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${
+                  s.badge === 'Available now'
+                    ? 'bg-emerald/15 text-emerald'
+                    : 'bg-amber/15 text-amber'
+                }`}>{s.badge}</span>
+              </div>
               <p className="text-slate-500 leading-relaxed">{s.description}</p>
             </div>
           ))}
@@ -454,13 +476,13 @@ function PricingSection({ onJoinClick }: { onJoinClick: () => void }) {
       price: '$39',
       tagline: 'Perfect for solo agents getting started',
       features: [
-        'Smart route optimization',
-        'Google & Outlook calendar sync',
-        'Automated SMS confirmations',
-        'Property access codes',
-        'Daily agenda view',
-        'Mileage tracking & CSV export',
-        'AI daily briefing',
+        'Smart route optimisation ✓',
+        'Property access codes ✓',
+        'Daily agenda view ✓',
+        'Mileage tracking & CSV export ✓',
+        'Calendar sync (planned)',
+        'Automated SMS confirmations (planned)',
+        'AI daily briefing (planned)',
       ],
       cta: 'Join Beta',
       highlighted: false,
@@ -472,11 +494,11 @@ function PricingSection({ onJoinClick }: { onJoinClick: () => void }) {
       tagline: 'For agents ready to scale their business',
       features: [
         'Everything in Basic',
-        'Branded public booking page',
-        'CRM & lead source integration',
-        'Buyer-property AI matching',
-        'Personalized follow-up drafts',
-        'Extended AI assistant',
+        'Branded public booking page (planned)',
+        'CRM & lead source integration (planned)',
+        'Buyer-property AI matching (planned)',
+        'Personalised follow-up drafts (planned)',
+        'Extended AI assistant (planned)',
         'Priority support',
       ],
       cta: 'Join Beta',
@@ -489,11 +511,11 @@ function PricingSection({ onJoinClick }: { onJoinClick: () => void }) {
       tagline: 'For teams and brokerage groups',
       features: [
         'Everything in Professional',
-        'Team dashboard & visibility',
-        'Location-based lead allocation',
-        'Team showing analytics',
-        'Multi-agent management',
-        'Higher AI usage limits',
+        'Team dashboard & visibility (planned)',
+        'Location-based lead allocation (planned)',
+        'Team showing analytics (planned)',
+        'Multi-agent management (planned)',
+        'Higher AI usage limits (planned)',
         'Dedicated onboarding',
       ],
       cta: 'Join Beta',
@@ -503,12 +525,12 @@ function PricingSection({ onJoinClick }: { onJoinClick: () => void }) {
   ];
 
   return (
-    <section id="pricing" className="py-20 px-4 bg-slate-50">
+    <section id="pricing" className="py-20 px-4 bg-slate-50 scroll-mt-20">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-14">
           <h2 className="text-3xl md:text-4xl font-bold text-navy mb-4">Simple, Transparent Pricing</h2>
           <p className="text-slate-500 text-lg max-w-xl mx-auto">
-            14-day free trial on all plans. No credit card required to join the beta.
+            Planned pricing once billing launches. During beta, full access is free — no credit card required.
           </p>
         </div>
 
@@ -543,7 +565,7 @@ function PricingSection({ onJoinClick }: { onJoinClick: () => void }) {
               <ul className="space-y-3 mb-8">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-3">
-                    <CheckCircle className={`w-4.5 h-4.5 flex-shrink-0 mt-0.5 ${plan.highlighted ? 'text-route' : 'text-emerald'}`} />
+                    <CheckCircle className={`w-4.5 h-4.5 shrink-0 mt-0.5 ${plan.highlighted ? 'text-route' : 'text-emerald'}`} />
                     <span className={`text-sm ${plan.highlighted ? 'text-white/80' : 'text-slate-600'}`}>{f}</span>
                   </li>
                 ))}
@@ -601,13 +623,13 @@ function BetaRegistrationSection({ sectionRef }: { sectionRef: React.RefObject<H
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 bg-route/20 text-route px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
             <Star className="w-3.5 h-3.5" />
-            Private Beta · Limited Spots
+            Private Beta · Limited Access
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Join the TourPulse Beta
           </h2>
           <p className="text-white/60 text-lg">
-            Get full access while we're in beta. Help shape the product and lock in founding member pricing at launch.
+            Get full access while we're in beta. Use available features today and help shape what gets built next. We'll be in touch within 24 hours.
           </p>
         </div>
 

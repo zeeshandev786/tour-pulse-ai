@@ -50,3 +50,21 @@ h4 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Netlify free-tier badge ───────────────────────────────────────────── */
+/* Hide the floating badge Netlify injects on free-plan deploys so it     */
+/* does not obscure page content, headings, or form buttons.               */
+#netlify-identity-widget,
+iframe[src*="netlify"],
+a[href*="netlify.com"][style*="position:fixed"],
+a[href*="netlify.com"][style*="position: fixed"],
+div[data-netlify-deploy-id] {
+  display: none !important;
+}
+
+/* ── Scroll offset for fixed navigation ───────────────────────────────── */
+/* Ensures anchor-linked sections clear the 64 px sticky header when      */
+/* visitors use in-page navigation links or hash URLs.                     */
+[id] {
+  scroll-margin-top: 5rem; /* 80 px — 64 px header + 16 px breathing room */
+}
