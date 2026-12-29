@@ -45,7 +45,7 @@ const schema = z
 
     // AI provider (Anthropic Claude)
     ANTHROPIC_API_KEY: z.string().optional(),
-    AI_MODEL: z.string().default('claude-3-5-haiku-20241022'),
+    AI_MODEL: z.string().default('claude-haiku-5-5'),
     AI_MAX_TOKENS_DEFAULT: z.coerce.number().int().positive().default(1024),
     AI_DAILY_LIMIT_PER_AGENT: z.coerce.number().int().positive().default(100),
 

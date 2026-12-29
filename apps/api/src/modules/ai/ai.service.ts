@@ -7,8 +7,10 @@ import type { AiRequest, AiResult, AiProvider } from './ai.types.js';
 
 const logger = createLogger('AiService');
 
-// Default model — can be overridden via env
-const DEFAULT_MODEL = process.env.AI_MODEL ?? 'claude-3-5-haiku-20241022';
+// Default model — can be overridden via AI_MODEL env var
+// Using claude-haiku-5-5: fastest and most cost-efficient current Anthropic model
+// $0.10/M input tokens, $0.50/M output tokens (prompts ≤100K tokens)
+const DEFAULT_MODEL = process.env.AI_MODEL ?? 'claude-haiku-5-5';
 const PROVIDER: AiProvider = 'anthropic';
 
 let _client: Anthropic | null = null;
