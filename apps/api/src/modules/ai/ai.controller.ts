@@ -1,9 +1,10 @@
 import type { Request, Response, NextFunction } from 'express';
 import { validateAiConnectivity } from './ai.service.js';
 import { AiUsage } from './ai.usage.model.js';
-export async function validate(_req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function validate(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const result = await validateAiConnectivity();
+    const agentId = (req as Request & { user?: { id: string } }).user?.id;
+    const result = await validateAiConnectivity(agentId);
     res.json({ status: 'ok', ...result });
   } catch (err) {
     next(err);

@@ -111,7 +111,7 @@ export async function structuredAiCall<T extends z.ZodTypeAny>(
  * Quick connectivity test — validates the API key and returns a structured response.
  * Used in Milestone 2 acceptance test.
  */
-export async function validateAiConnectivity(): Promise<{
+export async function validateAiConnectivity(agentId?: string): Promise<{
   ok: boolean;
   model: string;
   provider: AiProvider;
@@ -129,6 +129,7 @@ export async function validateAiConnectivity(): Promise<{
     schema,
     maxTokens: 256,
     feature: 'validate',
+    agentId,
   });
 
   return {
