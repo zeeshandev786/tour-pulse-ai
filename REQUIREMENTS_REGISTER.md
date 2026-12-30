@@ -1,6 +1,6 @@
 # TourPulse AI — Requirements Register
 **Milestone 2 Deliverable**
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 Legend: ✅ Complete | ⚠️ Partial | ❌ Not Started | 🔒 Needs Owner Decision
 
@@ -71,12 +71,12 @@ Legend: ✅ Complete | ⚠️ Partial | ❌ Not Started | 🔒 Needs Owner Decis
 | Q04 | Access code protection (never logged, never sent to AI) | ✅ Complete | Encryption enforced at service layer; codes excluded from AI context | M1 ✅ |
 | Q05 | Refresh token rotation with reuse detection | ✅ Complete | rotatedAt flag; reuse triggers full session revocation | M1 ✅ |
 | Q06 | Per-agent data isolation | ✅ Complete | All queries filter by agentId; cross-agent access returns 404 | M1 ✅ |
-| Q07 | Backend integration test suite (50+ tests) | ✅ Complete | 55 tests across 11 files; all passing | M1 ✅ |
+| Q07 | Backend integration test suite (50+ tests) | ✅ Complete | 81 tests across 17 files (16 shared, 55 api, 10 web); all passing as of M2 | M1 ✅ |
 | Q08 | Frontend component tests | ⚠️ Partial | 10 tests (CodeReveal, TimeWindowInput, dates); 3 open (AddressAutocomplete, StopTimeline, ShowingRequestSheet) | M14 |
 | Q09 | End-to-end Playwright smoke test | ❌ Not Started | Needs live staging with real Google credentials | M14 |
 | Q10 | Lighthouse PWA audit (90+ score) | ❌ Not Started | Blocked by missing app icons; needs deployed build | M14 |
 | Q11 | Manual iOS/Android testing (install, offline, deep links) | ❌ Not Started | Needs real devices and live staging | M14 |
-| Q12 | Per-agent AI usage tracking and configurable limits | ❌ Not Started | Required before M12 AI features | M12 |
+| Q12 | Per-agent AI usage tracking and configurable limits | ✅ Complete | MongoDB AiUsage model with 90-day TTL; per-agent/feature index; daily limit enforced in ai.service.ts | M2 ✅ |
 | Q13 | Monitoring and error tracking (Sentry or equivalent) | ❌ Not Started | Structured logging exists; external Sentry not configured | M14 |
 | Q14 | Backup configuration and restoration documentation | ❌ Not Started | MongoDB Atlas backup policy; restore runbook | M14 |
 
@@ -86,7 +86,7 @@ Legend: ✅ Complete | ⚠️ Partial | ❌ Not Started | 🔒 Needs Owner Decis
 
 | Ref | Requirement | Status | Notes | Milestone |
 |-----|-------------|--------|-------|-----------|
-| AI01 | Shared AI infrastructure (server-side, structured responses, usage tracking, provider fallback, data minimisation) | ⚠️ In Progress | SDK installed; base service scaffolded in M2 | M2/M12 |
+| AI01 | Shared AI infrastructure (server-side, structured responses, usage tracking, provider fallback, data minimisation) | ✅ Complete | Anthropic SDK; tool_use + zodToJsonSchema for schema enforcement; AiUsage MongoDB model; daily limit; validate + usage endpoints live | M2 ✅ |
 | AI02 | Daily AI briefing (summarise schedule, unconfirmed appointments, travel conflicts) | ❌ Not Started | Depends on AI01 | M12 |
 | AI03 | Buyer-property matching (rank agent's own properties against buyer preferences) | ❌ Not Started | Depends on AI01 | M12 |
 | AI04 | Post-tour intelligence (feedback capture, pattern identification, next steps) | ❌ Not Started | Depends on AI01 | M13 |
@@ -100,7 +100,7 @@ Legend: ✅ Complete | ⚠️ Partial | ❌ Not Started | 🔒 Needs Owner Decis
 
 | Decision | Needed By | Status |
 |----------|-----------|--------|
-| Confirm AI model provider (Anthropic / OpenAI / Gemini) | M2 | 🔒 Pending |
+| Confirm AI model provider (Anthropic / OpenAI / Gemini) | M2 | ✅ Resolved — Anthropic `claude-haiku-5-5` confirmed by owner |
 | Stripe team seat-billing rules | M7/M10 | 🔒 Pending |
 | Three-day refund eligibility and approval rules | M7 | 🔒 Pending |
 | Affiliate commission percentage, attribution period, payout policy | M11 | 🔒 Pending |
@@ -126,18 +126,49 @@ Legend: ✅ Complete | ⚠️ Partial | ❌ Not Started | 🔒 Needs Owner Decis
 
 ## Test Results (Milestone 2 Baseline)
 
-Run: `npm test` — 2026-12-29
+Run: `npm test --workspaces` — 2026-12-30
+
+### packages/shared
 
 | Suite | Tests | Result |
 |-------|-------|--------|
-| apps/api — auth | 13 | ✅ Pass |
-| apps/api — tours | 10 | ✅ Pass |
-| apps/api — health | 3 | ✅ Pass |
-| apps/api — complete-past-tours job | 1 | ✅ Pass |
-| apps/api — geo | 2 | ✅ Pass |
-| apps/api — agenda | 2 | ✅ Pass |
-| apps/api — (other modules) | 24 | ✅ Pass |
-| apps/web — dates | 3 | ✅ Pass |
-| apps/web — TimeWindowInput | 4 | ✅ Pass |
-| apps/web — CodeReveal | 3 | ✅ Pass |
-| **Total** | **65** | **✅ All Pass** |
+| demo-tour | 1 | ✅ Pass |
+| routing/optimizer | 14 | ✅ Pass |
+| routing/property (brute-force 300 iterations) | 1 | ✅ Pass |
+| **Subtotal** | **16** | **✅ All Pass** |
+
+### apps/api
+
+| Suite | Tests | Result |
+|-------|-------|--------|
+| auth | 13 | ✅ Pass |
+| tours | 10 | ✅ Pass |
+| health | 3 | ✅ Pass |
+| complete-past-tours job | 1 | ✅ Pass |
+| geo | 2 | ✅ Pass |
+| agenda | 2 | ✅ Pass |
+| clients | 3 | ✅ Pass |
+| users | 6 | ✅ Pass |
+| mileage | 4 | ✅ Pass |
+| properties | 6 | ✅ Pass |
+| stats | 5 | ✅ Pass |
+| **Subtotal** | **55** | **✅ All Pass** |
+
+### apps/web
+
+| Suite | Tests | Result |
+|-------|-------|--------|
+| dates | 3 | ✅ Pass |
+| TimeWindowInput | 4 | ✅ Pass |
+| CodeReveal | 3 | ✅ Pass |
+| **Subtotal** | **10** | **✅ All Pass** |
+
+### Overall
+
+| Metric | Value |
+|---|---|
+| Total test files | 17 |
+| **Total tests** | **81** |
+| Passing | **81** |
+| Failing | **0** |
+| Test runner | Vitest 3.2.7 |
