@@ -222,7 +222,53 @@ Authorization: Bearer <your-access-token>
 
 ---
 
-## 7. Code Reference
+## 7. Live Netlify Endpoint Test — Confirmed Working ✅
+
+Test run: 2026-12-30
+Environment: Production (Netlify — `tour-pulse-ai.netlify.app`)
+
+### Health check
+```bash
+GET https://tour-pulse-ai.netlify.app/api/health
+```
+```json
+{ "status": "ok", "db": "up", "version": "1.0.0" }
+```
+
+### Register + AI validate (live production call)
+```bash
+POST https://tour-pulse-ai.netlify.app/api/auth/register
+→ 200  accessToken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+GET https://tour-pulse-ai.netlify.app/api/ai/validate
+Authorization: Bearer <access-token>
+```
+
+**Live response from production server:**
+```json
+{
+  "status": "ok",
+  "ok": true,
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "sampleResponse": {
+    "message": "Welcome to TourPulse AI! We're glad to have you. Let's make your property tours easier to manage.",
+    "tourCount": 3
+  }
+}
+```
+
+| Check | Result |
+|---|---|
+| Endpoint reachable | ✅ |
+| Auth enforced | ✅ JWT required |
+| AI provider called | ✅ Anthropic `claude-haiku-5-5` |
+| Schema valid | ✅ `message: string`, `tourCount: 3` |
+| `ANTHROPIC_API_KEY` live in Netlify env | ✅ |
+
+---
+
+## 8. Code Reference
 
 **AI Service** — `apps/api/src/modules/ai/ai.service.ts`
 - `structuredAiCall<T>()` — schema-enforced AI call with usage tracking
@@ -238,4 +284,4 @@ Authorization: Bearer <your-access-token>
 ---
 
 *AI test evidence prepared as part of Milestone 2 — Baseline Audit, Requirements Assessment & AI Validation.*
-*Live response to be captured once `ANTHROPIC_API_KEY` is configured in deployment environment.*
+*Live production response confirmed 2026-12-30 against `tour-pulse-ai.netlify.app`.*
