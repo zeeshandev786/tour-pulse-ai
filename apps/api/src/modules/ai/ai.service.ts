@@ -38,8 +38,8 @@ export async function structuredAiCall<T extends z.ZodTypeAny>(
 
   const jsonSchema = zodToJsonSchema(req.schema, { name: 'Response', $refStrategy: 'none' });
   // zodToJsonSchema wraps in definitions — extract the root definition
-  const toolSchema =
-    (jsonSchema as any).definitions?.Response ?? (jsonSchema as any).$defs?.Response ?? jsonSchema;
+  const jsr = jsonSchema as Record<string, Record<string, unknown>>;
+  const toolSchema = jsr.definitions?.Response ?? jsr.$defs?.Response ?? jsonSchema;
 
   try {
     const client = getClient();
