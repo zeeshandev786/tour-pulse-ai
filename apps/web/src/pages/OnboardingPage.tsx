@@ -67,11 +67,17 @@ export function OnboardingPage() {
     if (valid) setStep((s) => Math.min(s + 1, STEPS.length - 1));
   }
 
-  const onFinish = handleSubmit(async (data) => {
-    await completeOnboarding(data);
-    await refetchUser();
-    navigate('/demo');
-  });
+  const onFinish = handleSubmit(
+    async (data) => {
+      await completeOnboarding(data);
+      await refetchUser();
+      navigate('/demo');
+    },
+    (validationErrors) => {
+      // Surface hidden validation errors so the button is never silently broken
+      console.error('Onboarding validation failed:', JSON.stringify(validationErrors, null, 2));
+    },
+  );
 
   function toggleDay(day: number) {
     const next = days.includes(day) ? days.filter((d) => d !== day) : [...days, day].sort();
@@ -172,7 +178,10 @@ export function OnboardingPage() {
             <div>
               <Label htmlFor="timezone">Timezone</Label>
               <Input id="timezone" {...register('timezone')} readOnly />
+              {errors.timezone && <p className="mt-1 text-sm text-danger">{errors.timezone.message}</p>}
             </div>
+            {errors.phone && <p className="text-sm text-danger">Phone: {errors.phone.message}</p>}
+            {errors.fullName && <p className="text-sm text-danger">Full name: {errors.fullName.message}</p>}
           </>
         )}
 
