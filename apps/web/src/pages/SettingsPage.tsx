@@ -6,6 +6,7 @@ import { useAuth } from '../auth/AuthProvider.js';
 import { updateMe } from '../api/me.js';
 import { changePassword } from '../api/auth.js';
 import { ApiError } from '../api/client.js';
+import { applyServerErrors } from '../lib/apply-server-errors.js';
 import { PageHeader } from '../components/common/PageHeader.js';
 import { AddressAutocomplete } from '../components/address/AddressAutocomplete.js';
 import { DurationSelect } from '../components/common/DurationSelect.js';
@@ -62,31 +63,49 @@ export function SettingsPage() {
   );
 
   function ProfileForm() {
-    const { register, handleSubmit, formState } = useForm({
+    const [formError, setFormError] = useState<string | null>(null);
+    const [saved, setSaved] = useState(false);
+    const { register, handleSubmit, setError, formState } = useForm({
       defaultValues: { fullName: user!.fullName, phone: user!.phone ?? '', brokerageName: user!.brokerageName ?? '' },
     });
     const onSubmit = handleSubmit(async (data) => {
-      await updateMe(data);
-      await refetchUser();
+      setFormError(null);
+      setSaved(false);
+      try {
+        await updateMe(data);
+        await refetchUser();
+        setSaved(true);
+      } catch (err) {
+        const message = applyServerErrors(err, setError);
+        if (message) setFormError(message);
+      }
     });
     return (
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
           <Label htmlFor="fullName">Name</Label>
           <Input id="fullName" {...register('fullName')} />
+          {formState.errors.fullName && <p className="mt-1 text-sm text-danger">{formState.errors.fullName.message}</p>}
         </div>
         <div>
-          <Label htmlFor="phone">Phone</Label>
-          <Input id="phone" type="tel" {...register('phone')} />
+          <Label htmlFor="phone">
+            Phone{' '}
+            <span className="text-xs font-normal text-text-secondary">(optional)</span>
+          </Label>
+          <Input id="phone" type="tel" placeholder="+1 (555) 000-0000" {...register('phone')} />
+          {formState.errors.phone && <p className="mt-1 text-sm text-danger">{formState.errors.phone.message}</p>}
         </div>
         <div>
           <Label htmlFor="brokerageName">Brokerage</Label>
           <Input id="brokerageName" {...register('brokerageName')} />
+          {formState.errors.brokerageName && <p className="mt-1 text-sm text-danger">{formState.errors.brokerageName.message}</p>}
         </div>
         <div>
           <Label>Email</Label>
           <Input value={user!.email} readOnly disabled />
         </div>
+        {formError && <p className="text-sm text-danger">{formError}</p>}
+        {saved && !formError && <p className="text-sm text-emerald-600">Changes saved.</p>}
         <Button type="submit" disabled={formState.isSubmitting}>
           Save
         </Button>

@@ -25,6 +25,21 @@ function stopFromProperty(p: PropertySummaryDTO | PropertyDTO, defaultDuration: 
   return { propertyId: p.id, address: p.label || p.location.formattedAddress, durationMinutes: defaultDuration, window: null };
 }
 
+/** Extracts a human-readable message from an API error.
+ *  For VALIDATION_ERROR responses, joins the individual field issues so the
+ *  user can see exactly what went wrong (e.g. "stops: Array must contain at
+ *  least 1 element") instead of the generic "Invalid input". */
+function formatApiError(err: unknown, fallback: string): string {
+  if (!(err instanceof ApiError)) return fallback;
+  if (err.code === 'VALIDATION_ERROR') {
+    const issues = (err.details as { issues?: { path: string; message: string }[] } | undefined)?.issues;
+    if (issues?.length) {
+      return issues.map((i) => (i.path ? `${i.path}: ${i.message}` : i.message)).join('. ');
+    }
+  }
+  return err.message || fallback;
+}
+
 export function TourBuilderPage() {
   const { id: routeId } = useParams();
   const navigate = useNavigate();
@@ -42,6 +57,7 @@ export function TourBuilderPage() {
   const [optimizedTour, setOptimizedTour] = useState<TourDTO | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirmViolations, setConfirmViolations] = useState(false);
+  const [stopsError, setStopsError] = useState<string | null>(null);
 
   const existingTourQuery = useQuery({
     queryKey: queryKeys.tour(routeId ?? ''),
@@ -74,6 +90,7 @@ export function TourBuilderPage() {
   function addProperty(p: PropertySummaryDTO | PropertyDTO) {
     if (stopDrafts.some((s) => s.propertyId === p.id) || stopDrafts.length >= maxStops) return;
     setStopDrafts((prev) => [...prev, stopFromProperty(p, defaultDuration)]);
+    setStopsError(null);
   }
 
   async function ensureTour(): Promise<string> {
@@ -106,7 +123,7 @@ export function TourBuilderPage() {
       setOptimizedTour(tour);
       queryClient.invalidateQueries({ queryKey: queryKeys.tours({}) });
     },
-    onError: (err) => setError(err instanceof ApiError ? err.message : 'Could not optimize this route.'),
+    onError: (err) => setError(formatApiError(err, 'Could not optimize this route.')),
   });
 
   const reorderMutation = useMutation({
@@ -130,13 +147,17 @@ export function TourBuilderPage() {
         setConfirmViolations(true);
         return;
       }
-      setError(err instanceof ApiError ? err.message : 'Could not schedule this tour.');
+      setError(formatApiError(err, 'Could not schedule this tour.'));
     },
   });
 
   async function saveAsDraft() {
+    if (stopDrafts.length === 0) {
+      setStopsError('Add at least 1 property to your tour.');
+      return;
+    }
     const id = tourId ?? (await ensureTour().catch((err) => {
-      setError(err instanceof ApiError ? err.message : 'Could not save this tour.');
+      setError(formatApiError(err, 'Could not save this tour.'));
       return null;
     }));
     if (id) navigate(`/tours/${id}`);
@@ -188,6 +209,7 @@ export function TourBuilderPage() {
         <Card className="space-y-3">
           <h2 className="font-semibold text-navy">Properties to show ({stopDrafts.length}/{maxStops})</h2>
           <PropertyPicker onPick={addProperty} disabled={stopDrafts.length >= maxStops} />
+          {stopsError && <p className="text-sm text-danger">{stopsError}</p>}
           <div className="space-y-2">
             {stopDrafts.map((stop) => (
               <StopEditorRow

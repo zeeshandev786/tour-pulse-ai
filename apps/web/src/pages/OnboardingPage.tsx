@@ -59,7 +59,7 @@ export function OnboardingPage() {
 
   async function goNext() {
     const fieldsByStep = [
-      ['fullName'] as const,
+      ['fullName', 'phone'] as const,
       ['preferences.workingHours', 'preferences.bufferMinutes', 'preferences.defaultShowingMinutes'] as const,
       [] as const,
     ];
@@ -102,8 +102,12 @@ export function OnboardingPage() {
               {errors.fullName && <p className="mt-1 text-sm text-danger">{errors.fullName.message}</p>}
             </div>
             <div>
-              <Label htmlFor="phone">Mobile phone</Label>
-              <Input id="phone" type="tel" {...register('phone')} />
+              <Label htmlFor="phone">
+                Mobile phone{' '}
+                <span className="text-xs font-normal text-text-secondary">(optional)</span>
+              </Label>
+              <Input id="phone" type="tel" placeholder="+1 (555) 000-0000" {...register('phone')} />
+              {errors.phone && <p className="mt-1 text-sm text-danger">{errors.phone.message}</p>}
             </div>
             <div>
               <Label htmlFor="brokerageName">Brokerage name</Label>
@@ -180,8 +184,8 @@ export function OnboardingPage() {
               <Input id="timezone" {...register('timezone')} readOnly />
               {errors.timezone && <p className="mt-1 text-sm text-danger">{errors.timezone.message}</p>}
             </div>
-            {errors.phone && <p className="text-sm text-danger">Phone: {errors.phone.message}</p>}
-            {errors.fullName && <p className="text-sm text-danger">Full name: {errors.fullName.message}</p>}
+            {errors.phone && <p className="text-sm text-danger">{errors.phone.message}</p>}
+            {errors.fullName && <p className="text-sm text-danger">{errors.fullName.message}</p>}
           </>
         )}
 
