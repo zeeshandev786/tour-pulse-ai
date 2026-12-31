@@ -3,6 +3,14 @@ import { NAV_APPS } from '../enums.js';
 import { e164PhoneSchema, hhmmSchema, locationInputSchema, timezoneSchema } from './common.js';
 import { fullNameSchema } from './auth.js';
 
+// HTML inputs always submit empty string when blank, but Zod .optional() only
+// bypasses undefined — not "". Pre-process empty/null to undefined so the phone
+// field can be safely left blank in forms.
+const optionalPhoneSchema = z.preprocess(
+  (val) => (val === '' || val == null ? undefined : val),
+  e164PhoneSchema.optional(),
+);
+
 export const brokerageNameSchema = z.string().trim().max(120);
 
 export const workingHoursSchema = z
@@ -29,7 +37,7 @@ export type PreferencesInput = z.infer<typeof preferencesInputSchema>;
 export const mePatchSchema = z
   .object({
     fullName: fullNameSchema.optional(),
-    phone: e164PhoneSchema.optional(),
+    phone: optionalPhoneSchema,
     brokerageName: brokerageNameSchema.optional(),
     timezone: timezoneSchema.optional(),
     preferences: preferencesInputSchema.partial().optional(),
@@ -40,7 +48,7 @@ export type MePatchInput = z.infer<typeof mePatchSchema>;
 export const onboardingInputSchema = z
   .object({
     fullName: fullNameSchema,
-    phone: e164PhoneSchema.optional(),
+    phone: optionalPhoneSchema,
     brokerageName: brokerageNameSchema.optional(),
     timezone: timezoneSchema,
     preferences: preferencesInputSchema,
