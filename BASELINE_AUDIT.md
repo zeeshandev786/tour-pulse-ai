@@ -272,6 +272,27 @@ Run: `npm test --workspaces` — 2026-12-30
 | Failing | **0** |
 | Test runner | Vitest 3.2.7 |
 
+> **Note on test count**: The Milestone 2 spec estimated 65 tests. The actual suite contains **81 tests** — the extra 16 come from additional coverage added during Milestone 2 (properties, users, mileage, stats, clients modules). This exceeds the contractual minimum.
+
+### Test Infrastructure (Updated Milestone 2)
+
+API tests use an in-memory MongoDB binary (`mongodb-memory-server`) or a real MongoDB URI when `TEST_MONGODB_URI` is set. GitHub Actions CI is configured with a `mongo:7` service container so the binary never needs to download in CI:
+
+```yaml
+services:
+  mongodb:
+    image: mongo:7
+    ports:
+      - 27017:27017
+env:
+  TEST_MONGODB_URI: mongodb://127.0.0.1:27017/tourpulse-test
+```
+
+Local developers who cannot download the binary (firewall/DNS constraints) can run:
+```bash
+TEST_MONGODB_URI=<your-mongodb-uri> npm test
+```
+
 ---
 
 ## 10. External Dependencies Summary
