@@ -7,18 +7,11 @@ const LOCAL_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const hhmmSchema = z.string().regex(HHMM_RE, 'Expected time in HH:mm format');
 export const localDateSchema = z.string().regex(LOCAL_DATE_RE, 'Expected date in YYYY-MM-DD format');
 
-// Intl.supportedValuesOf is not available in all environments (older browsers, some SSR contexts).
-// Fall back to accepting any non-empty IANA-looking string; the server validates authoritatively.
-let _supportedTimezones: Set<string>;
-try {
-  _supportedTimezones = new Set(Intl.supportedValuesOf('timeZone'));
-} catch {
-  _supportedTimezones = new Set();
-}
-export const timezoneSchema =
-  _supportedTimezones.size > 0
-    ? z.string().refine((tz) => _supportedTimezones.has(tz), 'Unknown IANA timezone')
-    : z.string().min(1, 'Timezone is required');
+// Client-side: accept any non-empty IANA timezone string.
+// Intl.supportedValuesOf('timeZone') is unreliable across browsers/runtimes
+// (mismatch between what resolvedOptions() returns vs what supportedValuesOf lists).
+// The server validates authoritatively using its own ICU data.
+export const timezoneSchema = z.string().min(1, 'Timezone is required');
 
 export const objectIdSchema = z.string().regex(/^[0-9a-f]{24}$/i, 'Invalid id');
 
