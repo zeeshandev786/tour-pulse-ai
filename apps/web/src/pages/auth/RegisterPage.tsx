@@ -51,6 +51,7 @@ export function RegisterPage() {
       <h1 className="mb-6 text-2xl font-semibold text-navy">{t.title}</h1>
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <input type="hidden" {...register('timezone')} />
+        {errors.timezone && <p className="text-sm text-danger">Timezone error: {errors.timezone.message} — please refresh the page and try again.</p>}
         <div>
           <Label htmlFor="fullName">{t.fullName}</Label>
           <Input id="fullName" autoComplete="name" {...register('fullName')} />
